@@ -1,59 +1,47 @@
-# Refinery Pipe Network: Flow Simulator
+# Pipe Network Flow Simulator
 
-Fluid mechanics AI project, group of 4: Ian Snider (lead), Drew Corbitt,
-Perry Meredith, Zac Neikamp. Working build, iteration 3 (November 24, 2026),
-the finalized handoff baseline for the next AI improvement pass.
-Dev labels are visible in this build (SHOW_DEV_NOTES = true in index.html).
+University of Cincinnati Fluid Mechanics AI Project, Fall 2026.
 
-## Run it
-Open index.html in a browser, or serve the folder:
-    python3 -m http.server 8901
-then visit http://localhost:8901
+Ian Snider, Drew Corbitt, Perry Meredith, and Zac Niekamp.
 
-## Verify the numbers (run before showing anyone)
-    python3 tests/run_tests.py     # Python reference core: known-answer cases
-    node tests/crosscheck_js.js    # the page solver must reproduce the core
+[Open the public simulator](https://ian-snider.github.io/AI-project-/)
 
-Both must print ALL PASS. The laminar case is checked against the
-Hagen-Poiseuille result from class; the preset network must balance flow
-at every junction; a 10-pipe, 4-pump stress network must converge; a
-deliberately reversed branch must be flagged.
+## Run the simulator
 
-## Layout
-- index.html — the site (GitHub Pages ready, computes in the browser).
-  Four tabs: Application (builder and demo), Theory and Math,
-  Code and Decisions, Video and Slides.
-- solver.js — the page solver, a mirror of the Python core
-- examples.js — the use-case library: every network is plain data
-  (nodes and pipes tables). Six examples: refinery transfer, parallel
-  pipes, gravity feed, the starved branch, laminar viscous oil, and
-  Example 6, the final demo case: two source tanks fill one open
-  receiving tank over the top, to its max fill level.
-- core/network.py — Python reference implementation (verification standard)
-- tests/ — the checker above, plus test_vectors.json it generates
-- checks/ — screenshots from the visual check (desktop and phone)
+Open the public site or open `index.html` in a browser. In Application, select **Calculate Network**. The solver balances energy along pipes and continuity at junctions for steady flow. Friction uses the course’s Fanning convention and Churchill correlation. In the default water example, five nodes and four pipes give a total inflow of 0.054342 m³/s. The November 28 check reported a maximum continuity residual of 5.551 × 10⁻¹⁷ m³/s.
 
-## The builder
-Edit any row of the node and pipe tables, or add and remove rows.
-Limits enforced by guardrails: 12 nodes, 10 pipes, 4 pumps; every
-connected part of the network needs at least one fixed-head node;
-a pipe cannot run from a node to itself; diameters and lengths must
-be positive. Reversed flow is flagged, never hidden.
+The simulator and its illustrations are bundled in `index.html`. The Project tab links to the external YouTube presentation.
 
-## The tank-fill panel
-Under the results on the Application tab. It works for any sink node:
-pick the receiving tank, give its inside diameter, bottom elevation,
-start level and max fill level (levels are heights above the tank
-bottom). Three solve-for modes: fill time from the solved network
-flow; the flow a target fill time requires, checked honestly against
-what the network and pump can deliver; and the diameter that carries
-the required flow at a target velocity. The discharge is modelled
-over the top of an open tank: the sink node's head is the discharge
-elevation at the top of the tank, so the fill flow is constant and
-the liquid level is volume bookkeeping only.
+## Site sections
 
-## Next iterations (assigned to the next AI improvement pass)
-3D view of the same model with elevation, economics module (total
-cost summed over the network), guided teaching mode, P&ID page, the
-presentation video and slides on Tab 4, Drew's second-model iteration
-for the comparison, then the final build with dev labels stripped.
+- **Application** contains the synchronized network editor, 2D plan, full-screen WebGL plant, pressure and flow boundaries, JSON import and export, and CSV results.
+- **Theory & Math** defines the units, governing equations, numerical method, course references, and 11 built-in validation checks.
+- **AI Comparison** explains the main code components and design rationale, compares the Muse and ChatGPT implementations, and records the team’s decisions. [Full comparison](AI-Model-Comparison.md)
+- **Project** organizes team roles, key decisions, development history, the final video and transcript, and the practice presentation materials.
+
+## Team
+
+- **Ian Snider** co-created the site, built the original program and site foundation, integrated the simulator, and refined the design and written content. He assists with the in-class presentation.
+- **Zac Niekamp** co-created the site and developed the network simulator and the interactive 3D plant through successive iterations.
+- **Drew Corbitt** leads the in-class presentation.
+- **Perry Meredith** produces the YouTube demonstration and prepares the presentation slides.
+
+## Verification
+
+The Theory & Math tab runs 11 built-in checks, including flow splitting, laminar friction, elevation effects, pressure and flow boundaries, reverse flow, loops, visual independence, zero driving head, multiple inlets, turbulent friction, and hydrostatic pressure.
+
+The earlier refinery build recorded 22 Python checks and seven browser-solver cross-checks. Its laminar case matched the Hagen–Poiseuille result. The comparison record identifies the earlier build at commit `3b22c94`. The development history distinguishes hydraulic validation from WebGL testing. Its earlier 3D tests used separate scene renders, with end-to-end hardware-accelerated interaction still unverified in that environment.
+
+## Release history
+
+- **Iterations 01–07** follow Ian’s work on the refinery dashboard, editable solver, tank-fill example, elevation controls, Economics, title page, technical sections, and first integration of Zac’s simulator.
+- **Iterations 08–11** cover Zac’s four development versions through equipment and automatic junction geometry.
+- **Iterations 12–15** cover V4 integration, the Application redesign, presentation materials, and the AI Comparison and code breakdown. The packaged releases are PNFS_08 through PNFS_11.
+
+Save each distinct site release in a `PNFS_##` folder with two-digit numbering. On GitHub Pages, publish the selected release as the repository’s root `index.html`. Upload `README.md` and `AI-Model-Comparison.md` alongside it. Repackaging the same release keeps its number.
+
+The earlier `examples.js`, `solver.js`, `network.py`, `progress.txt`, and `ai-project-site-iteration3.zip` record the original multi-file build.
+
+## References
+
+University of Cincinnati Fluid Mechanics Weeks 10–13 and HW4–HW5. S. W. Churchill, “Friction-factor equation spans all fluid-flow regimes,” *Chemical Engineering*, 1977. The simulator source defines fluid presets, roughness, tolerances, and validation cases. Decorative imagery was generated with OpenAI ImageGen. The simulator renders the engineering views.
