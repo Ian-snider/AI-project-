@@ -764,6 +764,23 @@ body.expanded #sim #plantPanel .tools { flex-shrink:0; }
 
 
 </style>
+<style>
+
+.material-links { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0; }
+.material-links a { border:1px solid #9bacaa; background:#edf0e9; color:#1a363b; text-decoration:none; padding:8px 12px; font-weight:700; font-size:.83rem; }
+.material-links a:hover, .material-links a:focus-visible { background:#dbe6dd; text-decoration:underline; }
+.presentation-video { max-width:780px; aspect-ratio:16/9; margin:0 0 18px; background:#151e23; }
+.presentation-video iframe { display:block; border:0; width:100%; height:100%; }
+.practice-materials { display:grid; gap:8px; }
+.practice-materials .iteration > summary { grid-template-columns:minmax(0,1fr) auto; }
+.practice-materials .iteration > summary::after { grid-column:2; grid-row:1; }
+.document-text { overflow-wrap:anywhere; }
+.document-text h3 { margin:16px 0 7px; }
+.document-text p { white-space:pre-wrap; margin:0 0 12px; }
+.caption-transcript { max-height:32rem; overflow:auto; border:1px solid #bbc7c1; background:#fafbf7; padding:12px 15px; }
+.caption-transcript p { white-space:pre-wrap; margin:0 0 7px; font-size:.92rem; }
+.caption-transcript p:last-child { margin-bottom:0; }
+</style>
 </head>
 <body>
 <header class="masthead">
@@ -946,7 +963,7 @@ body.expanded #sim #plantPanel .tools { flex-shrink:0; }
 </tbody></table></div>
 <p><a href="#verification">Open the live validation checks</a></p>
 <h2 id="zac-development" data-topic tabindex="-1">Development and decision history</h2>
-<p>Iterations 01–07 follow Ian’s site work. Iterations 08–11 map to Zac’s four development versions, which ran as a parallel track. Iterations 12–13 cover their integration and design updates. PNFS numbers identify packaged site releases.</p>
+<p>Iterations 01–07 follow Ian’s site work. Iterations 08–11 map to Zac’s four development versions, which ran as a parallel track. Iterations 12–14 cover integration, design, and submission materials. PNFS numbers identify packaged site releases.</p>
 <div class="iteration-list">
 <details class="iteration" id="iteration-01"><summary><span class="iteration-number">Iteration 01</span><span class="iteration-title">Ian’s site foundation</span></summary><div class="iteration-body"><p>Built the original refinery dashboard, the first pipe-network case, and the theory and references. Cross-checked the browser results against the Python solver.</p></div></details>
 <details class="iteration" id="iteration-02"><summary><span class="iteration-number">Iteration 02</span><span class="iteration-title">Ian’s reusable network builder</span></summary><div class="iteration-body"><p>Generalized the engine into editable node and pipe tables. Added input guardrails, five examples, and a generated network diagram.</p></div></details>
@@ -961,15 +978,184 @@ body.expanded #sim #plantPanel .tools { flex-shrink:0; }
 <details class="iteration" id="iteration-11"><summary><span class="iteration-number">Iteration 11</span><span class="iteration-title">Zac V4 · Equipment and automatic junctions</span></summary><div class="iteration-body"><p>Zac noticed that V3 allowed a storage tank to represent an internal distribution header. In V4, inlets and outlets have four compatible equipment choices. Zac then recognized that manual junction fitting selection duplicated the automatic geometry. Both editors now show the generated fitting as a read-only value, so users can name the junction by duty and see how its physical form responds to the connected pipes.</p><p>Automatic junction geometry follows the attached pipes’ bearings, elevations, clearances and diameters. Opposed runs and separated side branches can form tees or crosses. Crowded branches use a header with individual nozzles. The solid fitting and the routed line share a flange location. Distribution and collection labels describe equipment duty. The solved heads determine flow direction.</p><p>The final revision aligns junction centres and boundary nozzle reference planes with hydraulic elevation. The node breakdown shows the Pa-to-kPa conversion and distinguishes a head derived from specified pressure from a head solved through continuity. A pipe flowing opposite its reference arrow produces an informational notice. A fixed-pressure boundary flowing opposite its inlet or outlet role produces an engineering warning.</p><p>All eleven built-in checks passed. The three presets with all four liquids matched the previous V4 results exactly. Browser tests covered both editors, legacy JSON import, the pressure conversion, direction notices, boundary warnings and the 2D fallback. Ten rendered layouts covered zero through six connections, including unequal diameters and a vertical tee. Every pipe endpoint matched its nozzle. The test browser lacked native WebGL. The 3D scenes were rendered separately with Mesa, so hardware-accelerated browser interaction was not verified end to end. Closely spaced equipment may still need repositioning.</p></div></details>
 <details class="iteration" id="iteration-12"><summary><span class="iteration-number">Iteration 12</span><span class="iteration-title">Ian and Zac · V4 site integration</span></summary><div class="iteration-body"><p>Integrated Zac’s complete V4 plant and preserved its 2D, 3D and full-screen controls. Kept the one-click homepage entry and aligned the course and project content. Packaged as PNFS_08.</p></div></details>
 <details class="iteration" id="iteration-13"><summary><span class="iteration-number">Iteration 13</span><span class="iteration-title">Ian · Application styling and project history</span></summary><div class="iteration-body"><p>Restyled the V4 workspace, separated the worked calculations, and made the team’s key decisions and development history easier to review. Packaged as PNFS_09.</p></div></details>
+<details class="iteration" id="iteration-14"><summary><span class="iteration-number">Iteration 14</span><span class="iteration-title">Presentation materials</span></summary><div class="iteration-body"><p>Added the final video and captions and grouped the practice transcript and AI critique with the presentation. Packaged as PNFS_10.</p></div></details>
 </div>
 <h3>Final model comparison</h3>
 <p>Project placeholder for the team’s model names, prompts, revisions, observations and final assessment.</p>
 <h2 id="presentation-title" data-topic tabindex="-1">Presentation materials</h2>
-<div class="media-grid">
-<div class="placeholder"><h3>Presentation video</h3><p>The demonstration and its YouTube link will appear here after publication.</p></div>
-<div class="placeholder"><h3>Video transcript</h3><p>The complete, unedited transcript will appear here after publication.</p></div>
-<div class="placeholder"><h3>Slides</h3><p>The presentation deck will be available here to view and download.</p></div>
+<nav class="material-links" aria-label="Presentation materials">
+  <a href="https://www.youtube.com/watch?v=Xk-8FdJs66o">Watch on YouTube</a>
+  <a href="#final-transcript">Final transcript</a>
+  <a href="#practice-transcript">Practice transcript</a>
+  <a href="#practice-critique">AI critique</a>
+</nav>
+<div class="presentation-video">
+  <iframe title="Pipe Network Flow Simulator final presentation" src="https://www.youtube-nocookie.com/embed/Xk-8FdJs66o" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 </div>
+<div class="practice-materials">
+  <details class="iteration" id="practice-transcript" data-topic tabindex="-1">
+    <summary><span class="iteration-title">Practice transcript</span></summary>
+    <div class="iteration-body document-text"><p>Hi, my name is Perry Meredith. Today I&#x27;m going to be discussing the piping network simulator that me, Ian, Zach, Drew, and I built for fluid mechanics AI project. The idea is that you can, that the user can set up their own network and tell the website what they know about the pipes and the fluid. And then the website will figure out how the flow splits.</p>
+<p>So another part of the project that we were focusing on was to see what AI could build using human feedback. And AI helped turn our ideas into a working website. So as a group we decided what the simulator needed and checked how it was working. And then we used what we found to give the AI some more feedback to change what we wanted with the website.</p>
+<p>So in order to make the website simpler and keep the calculations to what we have learned in fluid mechanics class, we had to set some assumptions and limitations. So the simulator specifically models steady state incompressible flow. Steady state just means that the flow rates and pressures stay constant over time once the conditions are set. And then incompressible means we treat the liquid&#x27;s density as constant. And the model applies the same assumptions to each supported liquid and uses that liquid&#x27;s own density and viscosity.</p>
+<p>So we&#x27;re also assuming that the network is in single phase Newtonian flow through the circular pipes. The calculations account for elevation changes, friction along the pipe walls, and the live model leaves out pumps, valves, and extra losses from fittings. So its scope is steady flow through passive pipe networks.</p>
+<p>The website gives you two tables for setting up a network. So in the node table, you can define the supply points, outlets, and junctions. And then you can alter their elevations and coordinates and then tell the solver what pressure or flow to hold the inlet or outlet at. And then you can switch to the pipe table here and you can choose which nodes are connected and enter the length, inside, and diameter for each pipe, which lets you set up a simple branch and connect the pipes in parallel or build a loop.</p>
+<p>So we have four different choices for the liquid type. You can select water, crude oil, gasoline, or diesel. And the densities and viscosities are different for each different option. And you can also save a network or load it again later or export the calculated results.</p>
+<p>So for this example, we&#x27;re, just to make it simpler and explain one of the presets, we&#x27;re going to be explaining the simple branching network. So for this example, I&#x27;m using water and here&#x27;s the supply tank on the left. And then the tank takes water from the tank to the manifold. And then at the manifold the flow splits into three different pipes which flow into three different outlets. So there&#x27;s an upper, a middle, and a lower outlet.</p>
+<p>And so here&#x27;s the boundary value column. So the boundary type is an important part of the calculations. So there&#x27;s two main boundary types. There&#x27;s pressure and flow. So the boundary values essentially are just what remains constant throughout. So if you have pressure boundary as the boundary condition, the pressure will remain constant at each of the nodes, constant for what you input into each of the nodes. And then the simulator will solve for the volumetric flow through the pipes. And then if volumetric flow is selected, then it will calculate the pressure needed in order to have the liquid flow at that specific pipe.</p>
+<p>So the supply is set to 160 kilopascals gauge and the three outlets are all set to zero, which just means atmospheric pressure. And then the manifold, there&#x27;s no external flow being added or removed. And we leave its pressure for the solver to find. So basically when we&#x27;re saying there&#x27;s no external flow being added or removed, all the flow going in must leave the manifold.</p>
+<p>So the outlet pressures are the same but the elevations are different. The upper outlet is at 10 meters, the middle is at 6 meters, and the lower is at 1 meter. And the pipes also have different lengths and diameters. So the lower branch for example is the longest pipe, but it also has the largest diameter. So we&#x27;ve entered the geometry and boundary conditions and the unknowns are the manifold pressure and the flow through each of the four pipes.</p>
+<p>So the simulator has to satisfy two things at once. The first is continuity. At steady state, all the water coming into the manifold must leave the manifold through the three branches. So if I add three outlet flow rates, I should get a feed flow rate. The second thing that the simulator has to satisfy is energy balance for each pipe. So the simulator combines pressure and elevation into what we call hydraulic head, which we express in meters of fluid. As water moves through the pipes, friction causes a drop in head. This is what the site calls head loss.</p>
+<p>And so the solver starts with an estimate for the manifold head and calculates the pipe flow for that estimate. And then checks whether the flow in equals the flow out and satisfies the two main things that we had clarified before. And then if it does not, it adjusts the estimate and repeats until the remaining imbalance is small enough, quote unquote.</p>
+<p>And so when we run this example, the manifold pressure comes out to 99 kilopascals gauge and we have about 0.5434 cubic meters per second coming in. And the three outlets flows add up to that same amount, which satisfies our conservation of mass.</p>
+<p>So if we look at the lower branch, it carries about 48% of the total flow. That&#x27;s almost half the water even though it&#x27;s the longest outlet pipe. This is because its larger diameter reduces the resistance given its flow rate. And the lower outlet gives more available head. So these two things combine to explain why that branch carries the most water.</p>
+<p>The maximum residual is the largest flow imbalance left at a junction. So after the solver finishes. So it&#x27;s basically zero here, so the flow in the manifold balances the flow leaving to the precision of the calculation. So in this worked example, you can see how the site gets an average velocity. It divides the calculated flow rate by the cross-sectional area of the pipe.</p>
+<p>So here&#x27;s that same network that we looked at in 3D. And you can see the supply tank, follow the feed pipe to the manifold, and you can see how the three branches are arranged. And you can rotate it to see the differences in elevations between the outlets.</p>
+<p>This view, the particles show the calculated direction of flow. And the flow visualization view. And you can also follow them from the supply into the manifold and out through the branches. This one down here is the lower branch we were looking at in the results.</p>
+<p>And then switching to the engineering analysis, the colors represent the flow rate. So I can use the legend to compare which each pipe is carrying. The feed pipe carries the combined flow and among the three outlets, the lower branch carries the most. Rotating the plant or switching between these views leaves hydraulic solution the same. Changing the input like a pipe diameter is what could give us a new result and then we would have to run the solver again.</p>
+<p>So there were two main developmental tracks with our AI implementation. So first Ian worked with Muse on the earlier site. And he started by writing down what the simulator should do and keeping a record of what decisions he made. So that workflow built a Python reference solver first. So there&#x27;s a separate calculation to compare against the browser results. And it also explored pumps, fittings, and loose tank filling, which we later cut out.</p>
+<p>And then Zach worked with ChatGPT in order to develop the interactive workspace. So the first two versions focused on getting an editable solver working and making the inputs and results easier to understand. And then version three added the 3D view and version four refined how the equipment and connections were displayed.</p>
+<p>And then Ian, the manifold I just showed is one example of the feedback we gave. The team wanted a visual junction to match the pipes connected to it. And version four generates that geometry automatically. Ian and Zach then brought the version four workspace into the published site.</p>
+<p>So the two builds gave us different things. Ian&#x27;s Muse version covered more process examples, which included the pipes and the tank fillings. And it gave us the Python solver to check its browser calculations. And then Zach&#x27;s final version four gave us the interactive 3D view and worked calculations and test. People can run directly on the site.</p>
+<p>So we gave ChatGPT information about both builds along this assignment requirements. And it recommended that Zach&#x27;s version four for the live demo and citing Ian&#x27;s archived Muse test for independent verification of the earlier build. We accepted the recommendation because version four gave us that interactive walkthrough that we wanted and could be published as one file. And so the archived test showed how the earlier browser solver we checked against a separate implementation.</p>
+<p>So one engineering choice was keeping the fan and friction factor. That was convention we used in class. So someone looking at the worked calculations can connect them to equations that they already know.</p>
+<p>And finally, the live simulator passed all 11 built-in checks. One example is equal splitting. If the two branches have the same dimensions and the same boundary conditions, we expect the same flow rate through both, and that&#x27;s an answer we can predict before running the test.</p>
+<p>In Ian&#x27;s earlier build, a laminar flow test with known answer caught a sign error that had most of the flow rates come back as zero, which this example stood out to me because the independent calculation gave us a way to catch something we couldn&#x27;t see by just looking at the interface.</p>
+<p>So, some big takeaways was seeing how continuity and energy balance work together. And if we took this further, I&#x27;d like to see how changing the pipe diameter affects both the flow split and the cost of piping.</p>
+<p>And so Ian worked mostly with Muse, Python verification, and site integration. Zach developed the interactive simulator in 3D workspace. Drew helped plan and lead the presentation, and I put together the slides and this video walkthrough. Our references and the link to try the simulator are here. Thanks for watching.</p></div>
+  </details>
+  <details class="iteration" id="practice-critique" data-topic tabindex="-1">
+    <summary><span class="iteration-title">AI critique of the practice presentation</span></summary>
+    <div class="iteration-body document-text"><h3>Critique prompt</h3>
+<p>Review this practice transcript for our Fluid Mechanics AI project at <a href="https://ian-snider.github.io/AI-project-/">https://ian-snider.github.io/AI-project-/</a>. The submission requires a YouTube presentation linked on the project website, with the practice transcript and AI critique in the video comments. The website must also contain the verbatim YouTube auto-generated transcript of the final presentation. Check whether the presentation gives an overview and demo, explains the AI models, services, prompts, and student-guided revisions, connects the project to course concepts, discusses what we learned and want to learn next, and gives attribution and references. Also check whether it compares implementations from at least two AI models, describes the cross-model critique, and explains what the team accepted or rejected and why. Identify the strongest parts and the highest-priority improvements for the final recording.</p>
+<h3>What worked well</h3>
+<p>The presentation follows one pipe network from inputs to results to the 3D view. The strongest engineering explanation is why the longest outlet branch still carries nearly half the flow. You tie the result to its larger diameter and lower elevation, then identify the same branch in 3D. The automatic manifold geometry is an example of feedback that changed the product, and the laminar-flow test that caught a sign error shows why the group checked the calculations independently.</p>
+<h3>Three changes for the final take</h3>
+<p>1. Correct the flow rate and say it in liters per second. The dictated practice transcript gives 0.5434 m³/s. The site reports 0.05434 m³/s, or about 54.3 liters per second. On camera, point to the total and say, “About 54 liters per second enters the manifold, and the three branches together carry about 54 liters per second out.” The term is Fanning friction factor.</p>
+<p>2. Make the boundary-condition explanation two sentences. The practice version repeats what stays constant and shifts from a flow specified at a node to a flow in a pipe. Try, “At a fixed-pressure node, we give the solver the pressure and it works out the flow. At a fixed-flow node, we give it the flow and it works out the pressure.” Then point to the supply at 160 kPa gauge, the outlets at zero gauge, and the manifold pressure the solver has to find.</p>
+<p>3. State the trade-off the group made after the AI review. “We chose the single-file V4 workspace for the live demo, so we left the pumps and tank-fill feature in the archived build and kept that build’s independent tests as part of our verification record.” Describe the review as a comparison of the two builds against the assignment. If the group has a separate record of a model critiquing the original plan, give one suggestion from that review and explain how the group responded.</p>
+<h3>Delivery</h3>
+<p>When several sentences start with “so” or “and then,” pause and point to the next item on screen. For the 3D section, rotate to show the elevations, trace the particles through the manifold, then use the colors to compare the branches. Give each action a moment on screen.</p>
+<h3>Submission check</h3>
+<p>The practice run covers the overview, demo, course connections, AI development, verification, and credits. This critique is based on the dictated text. Use playback to assess audio quality and screen timing. Add the video link and the verbatim final YouTube transcript to the website, and paste the practice transcript and critique into the video comments.</p></div>
+  </details>
+</div>
+<h2 id="final-transcript" data-topic tabindex="-1">Final YouTube transcript</h2>
+<p>Auto-generated captions from the final presentation. Caption wording is preserved.</p>
+<div class="caption-transcript" role="region" aria-labelledby="final-transcript" tabindex="0">
+<p>0:00  I project. I worked alongside Ian Schneider, Drew Corbett, and Zach Nampamp, and we created a piping network simulator website.</p>
+<p>0:08  And so our main goal was to just um have the user set up their own network, interact with it, and tell the website</p>
+<p>0:17  what they know about the pipes and the fluid, and then the solver will figure out how the flow splits. Um, another</p>
+<p>0:24  main part of this project was kind of seeing how AI interacted with human feedback. So, um, the AI, we decided to</p>
+<p>0:34  figure out what the simulator needed to do first, checked how it was working when we inputed our ideas into AI, and then we gave the AI more feedback based on what needed to change.</p>
+<p>0:49  And so, in order to kind of simplify the process and relate it more to what we&#x27;ve learned in class, we needed to make some engineering assumptions and limitations.</p>
+<p>0:58  So, our simulator models steady state incompressible flow, which means that the flow rates and pressures are going to stay constant over time after the conditions are set.</p>
+<p>1:09  And incompressible flow just means that the density is constant throughout the network. And so, we&#x27;re working with</p>
+<p>1:17  singlephase Newtonian fluids with constant fluid properties and um as well as keeping the pipes circular with a</p>
+<p>1:25  fixed roughness. So, we chose stainless steel just because it was the more popular of the pipe materials. And our</p>
+<p>1:33  website also um deals with mass and energy balances, elevation changes, and wall friction</p>
+<p>1:41  throughout the network. Um our specific model leaves out pumps, valves, and extra loss from fittings. So, its scope</p>
+<p>1:48  is just steady state flow through passive pipe networks. So, what the simulator can do.</p>
+<p>1:56  Um, when you open up our website, this is what you&#x27;ll see. Uh, you could choose between three different presets. Uh, we</p>
+<p>2:05  have simple branching, multiple inlets, and loop network. You can also choose to save your edited network and import it</p>
+<p>2:15  to uh later edit it. And then there are four different fluids that we&#x27;re working with. So we have water, crude oil, gasoline, and diesel.</p>
+<p>2:26  Um, they each have their own respective densities and viscosities. You can change between 2D and 3D. I&#x27;ll be</p>
+<p>2:34  talking more about the 3D later. Um, you can also add nodes and pipes down here, as well as change what labels you want on them.</p>
+<p>2:42  And then for the input table um each node you can name uh we have three different node types. So we have</p>
+<p>2:51  an inlet node, a junction node and an outlet node. You can also change the equipment or fitting. This is more visual for the 3D model. And then you</p>
+<p>2:59  can change the height and coordinates and then pressure or you can change the boundary condition to pressure or flow</p>
+<p>3:06  and then set the boundary value. And then for the pipes, you can set up where the pipes flow</p>
+<p>3:14  through. So from node one to node two is just the supply tank to the manifold, etc. And then you can also edit the</p>
+<p>3:22  length of these pipes and the diameter for these pipes.</p>
+<p>3:29  So looking at the 2D model for the simple branching network</p>
+<p>3:36  you can see that we have um five different nodes with four different pipes. We have a supply node</p>
+<p>3:46  that feeds into the manifold which is just basically the junction. And so this junction um splits the flow into three</p>
+<p>3:54  separate outlets. We have the upper outlet, the middle outlet, and the lower outlet.</p>
+<p>4:01  Um, and we also have our specified</p>
+<p>4:08  um, boundary conditions. So, let me open that up again.</p>
+<p>4:13  So, we have our boundary set as pressure. So basically this means that we&#x27;re going to be keeping constant pressure at the boundary condition that</p>
+<p>4:22  we set and solving for the flow that results from this boundary. And then you</p>
+<p>4:29  can also switch to flow which is just opposite. So if you have the boundary set of flow, it&#x27;s just going to calculate the pressure at each node.</p>
+<p>4:41  So um we have to look at the equations that</p>
+<p>4:48  are used in order to calculate um what we&#x27;re trying to solve. So the</p>
+<p>4:55  simulator has to satisfy two things at once. The first being continuity.</p>
+<p>4:59  Continuity is basically just saying that the flow rate that enters the junction must equal the flow rate leaving the</p>
+<p>5:06  junction. So in this example, we have one pipe with a flow rate Q1 that enters the junction and it must equal the sum of Q2, Q3 and Q4.</p>
+<p>5:18  Um the second is going to be the energy balance for each pipe. And so the simulator combines the pressure and the elevation which is what we call</p>
+<p>5:27  the hydraulic head here. And this is expressed in meters of fluid. And then as water moves through the pipe,</p>
+<p>5:34  friction causes um a drop in head, which is what we call head loss. And so the solver starts with the estimate for the</p>
+<p>5:42  manifold head pressure and then calculates the pipe flows for that estimate. And then it checks whether</p>
+<p>5:48  those pipe flows um agree with our energy or our balances. And if it does not, it adjusts the flow rate and</p>
+<p>5:57  repeats until the imbalance is small enough to neglect.</p>
+<p>6:02  And so, um, if we open up the site and we click</p>
+<p>6:09  calculate network, you can see the dots with the flow direction and, um, velocity.</p>
+<p>6:17  And then there&#x27;s a table down here that has the calculations for the, um, pipes and nodes.</p>
+<p>6:27  And so um the manifold pressure if we go back to the slide the manifold</p>
+<p>6:34  pressure um calculates to about 99.04 um kilopascals gauge and we have about 05434</p>
+<p>6:44  cubic meters/s coming in and then the three outlets here um add up to this this 0534.</p>
+<p>6:55  And so if we look at the lower branch here, we can see that it carries about 48% of the feed to the of the total</p>
+<p>7:02  flow, which is almost half the water, even though it&#x27;s it&#x27;s the longest outlet pipe. And um this is because its</p>
+<p>7:08  diameter is the largest, which reduces the resistance at the given flow rate.</p>
+<p>7:15  And um it&#x27;s also at a lower outlet elevation, which gives it more available head. So those two things kind of explain why the branch carries more water than the other two.</p>
+<p>7:25  Um go back. Sorry.</p>
+<p>7:32  We also have here a um maxual residual which is the largest flow imbalance left at the junction after the solver</p>
+<p>7:39  finishes. So here it&#x27;s essentially zero zero. So the flow into the manifold balances the flow leaving um the manifold.</p>
+<p>7:53  So if we open this back up, we can go to the 3D visualization.</p>
+<p>7:59  And so now we can see it kind of as a what you would see in a refinery or uh industrial plant.</p>
+<p>8:07  And this is the same network as this just um visualized different. And so here you can fit, you can zoom um move</p>
+<p>8:15  it around. you can still see all of the different you know calculations and known values.</p>
+<p>8:22  So this is the perspective with the o um opaque pipes and switching to flow visualization.</p>
+<p>8:34  So this view you can see the um individual moving particles. Obviously this isn&#x27;t real time but it gives you a good visualization of how the particles are moving throughout the pipes.</p>
+<p>8:46  And it also shows like uh the direction of flow. And so you can follow it from the supply into the um manifold and then out to the three different outlets.</p>
+<p>9:00  And then you can also see like the example earlier, you can see that the flow into the lower branch is um far more than the flow into the other two.</p>
+<p>9:13  And so the final one is the engineering analysis. So this just means that the um</p>
+<p>9:21  um the flows represented by colors rather than the um particles. And so you can use the</p>
+<p>9:28  legends just to compare which pipe is carrying the most flow. Um so the feed pipe is carrying the most combined flow.</p>
+<p>9:37  So it&#x27;s more towards the right yellowower side. And then you can see that this one is a lighter blue because it it&#x27;s fits more towards the middle of the legend.</p>
+<p>9:48  And um all the math and whatnot is the same between these different views. It&#x27;s just a different way of looking at it.</p>
+<p>10:01  So there were two main developmental tracks with our AI website. So Ian worked more with the Muse on the earlier</p>
+<p>10:09  side. and he started by writing down what the simulator should do and keeping a record of um the decisions that he</p>
+<p>10:16  made. So um with that workflow he built a Python reference solver first.</p>
+<p>10:23  Um so there&#x27;s a separate calculation to compare against the browser results and then this also explored um what it would</p>
+<p>10:32  look like with pipes or pumps fitting losses and tank fillings. And then Zach,</p>
+<p>10:38  Zach took um some of the stuff that Ian did and he worked with Chad GBT, a different AI to develop the interactive</p>
+<p>10:46  workspace, which is the 3D and the 2D that um I just showed.</p>
+<p>10:51  And the first two VC versions focused more on getting the editable solver to work and making the inputs and results</p>
+<p>10:58  easier to look at and understand. Uh version three added the 3D view and then version four refined how the equipment</p>
+<p>11:07  and connections were displayed u on the website. So the manifold is one of the examples. The team wanted a visual</p>
+<p>11:15  junction to match how the pipes were connected and version 4 generates that geomet geometry um automatically.</p>
+<p>11:25  So the AI comparison um the two builds gave us different things and Ian Ian&#x27;s Muse build covered more of the process</p>
+<p>11:33  examples which included the pipe or the pumps and the tank filling which we later um decided against and it also</p>
+<p>11:40  gave us that Python solver um to check its browser calculations and then Zach&#x27;s</p>
+<p>11:47  version 4 using GPT gave us that 3D view and u work through the calcul calcations and tests that people can run directly</p>
+<p>11:55  on the sites. So, we gave GPT information about both builds along with the assignment requirements and it</p>
+<p>12:03  recommended that Zach the version 4 um that Zach produced uh for the live demo and citing Ian&#x27;s</p>
+<p>12:13  archive muse test for independent verification of the earlier builds. So we accepted that recommend recommendation because version 4 gave us</p>
+<p>12:22  that interactive walkthrough that we wanted. Um kind of showed how everything worked and was good for the user to look at. And</p>
+<p>12:31  the archive test kind of show how the earlier browser solver was checked against the separate implementation.</p>
+<p>12:40  And um one one thing the team decided was to um keep the phantom friction</p>
+<p>12:47  factor which is the convention we used in class. So someone kind of looking at the calculations already knew um what they were looking at.</p>
+<p>13:00  Um where is if I go back to this page um scrolling</p>
+<p>13:08  below the results when I calculate network you can see the equations that are used</p>
+<p>13:14  for pipe one and you can switch between the different elements and then you can</p>
+<p>13:21  also look at um some of the work that the computer went through to find the manifold uh values.</p>
+<p>13:35  And so the live simulator passed all 11 built-in checks. Um, one example was for the equal splitting. If the two branches</p>
+<p>13:43  have the same dimensions, the same boundary conditions, everything was the same. We would expect we would expect the same flow rate through both. Um,</p>
+<p>13:50  which is an answer we can predict before running the test.</p>
+<p>13:54  Um, in Ian&#x27;s earlier build, a laminar flow test with a known answer called a sign error that had made most of the flow rates come back at zero. Uh, that</p>
+<p>14:03  example kind of stood out to me just because the independent calculation gave us a way to catch something that we couldn&#x27;t see by just looking at the website.</p>
+<p>14:14  And so our takeaways was seeing how the continuity and energy balance kind of work together. And if we kind of took</p>
+<p>14:21  this further, I&#x27;d like to see how or we would like to see how um changing the pipe diameter affects both the flow</p>
+<p>14:29  split and the cost of pumping. And then we would also want to work with Oh, sorry.</p>
+<p>14:40  And then we would also want to work a lot with pump curves and fitting losses and stuff like that. Stuff that we removed before just to make the website</p>
+<p>14:47  simpler. But if we had more time, looking at kind of those um involvements with pumps and fittings would be a good next step to take.</p>
+<p>14:59  So yeah, this is our contributions. Ian worked a lot with Muse, the Python verification and the site integration to</p>
+<p>15:06  um add to the website. Zach worked a lot with the network simulator and the 3D plants. Drew is our lead in-class</p>
+<p>15:15  presenter and he worked with um helping to make changes and feedback with the website and then um I&#x27;m mainly working</p>
+<p>15:24  with the slides and the YouTube presentations. Thank you.</p>
+</div>
+<h3>Presentation slides</h3>
+<p>The presentation deck will be available here to view and download.</p>
 </div></section>
 </div></main>
 <footer class="site-footer">
@@ -1663,6 +1849,7 @@ function showRoute(moveFocus = false) {
   });
   if (current === "theory" && !document.getElementById("checks").children.length) checks();
   if (topic) {
+    if (topic.tagName === "DETAILS") topic.open = true;
     if (moveFocus) topic.focus({ preventScroll: true });
     topic.scrollIntoView();
   } else if (moveFocus) {
